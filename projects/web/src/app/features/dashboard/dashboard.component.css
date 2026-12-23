@@ -1,0 +1,11 @@
+.cards { display: flex; flex-wrap: wrap; gap: 1rem; }
+.card { flex: 1 1 8rem; padding: 1rem; background: white; border-radius:
+10px; border-top: 6px solid #2563eb; box-shadow: 0 1px 4px #0002; }
+.card strong { display: block; font-size: 2rem; }
+.card:nth-child(2) { border-color: #6b7280; }
+.card:nth-child(3) { border-color: #16a34a; }
+.card:nth-child(4) { border-color: #ea580c; }
+ul { list-style: none; padding: 0; }
+li { margin-bottom: 0.5rem; padding: 0.75rem 1rem; background: white; border-radius: 8px; border-left: 6px solid #ea580c; }
+li.done { border-color: #16a34a; }
+.card:nth-child(5) { border-color: #9333ea;}

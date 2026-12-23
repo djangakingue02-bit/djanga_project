@@ -1,0 +1,12 @@
+<header>
+  <h1>TaskManager</h1>
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Tableau de bord</a>
+    <a routerLink="/projects" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Projets</a>
+    <a routerLink="/projects/new" routerLinkActive="active">Nouveau projet</a>
+    <a routerLink="/tasks" routerLinkActive="active">Tâches</a>
+  </nav>
+</header>
+<main>
+  <router-outlet />
+</main>

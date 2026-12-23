@@ -1,0 +1,22 @@
+<h2>{{ id === undefined ? 'Nouveau projet' : 'Modifier le projet' }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label for="name">Nom</label>
+  <input id="name" formControlName="name">
+  @if (form.controls.name.touched && form.controls.name.invalid) {
+    <small class="error">Nom obligatoire, de 3 à 80 caractères.</small>
+  }
+
+  <label for="description">Description</label>
+  <textarea id="description" rows="4" formControlName="description"></textarea>
+  @if (form.controls.description.invalid) {
+    <small class="error">500 caractères au maximum.</small>
+  }
+
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  <div class="actions">
+    <button type="submit" [disabled]="busy()">Enregistrer</button>
+    <a routerLink="/projects">Annuler</a>
+  </div>
+</form>

@@ -1,0 +1,27 @@
+<h2>Projets</h2>
+<p><a class="button" routerLink="/projects/new">+ Nouveau projet</a></p>
+
+@if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+@if (loading()) {
+  <p>Chargement...</p>
+} @else {
+  <ul>
+    @for (project of projects(); track project.id) {
+      <li [class.done]="project.done">
+        <div>
+          <strong>{{ project.name }}</strong>
+          <p>{{ project.description }}</p>
+          <small>{{ project.taskCount }} tâche(s)</small>
+        </div>
+        <div class="actions">
+          <button type="button" (click)="addTask(project)">+ Tâche d'essai</button>
+          <a class="button" [routerLink]="['/projects', project.id, 'edit']">Modifier</a>
+          <button type="button" class="danger" (click)="remove(project)">Supprimer</button>
+        </div>
+      </li>
+    } @empty {
+      <li>Aucun projet. Créez le premier.</li>
+    }
+  </ul>
+}

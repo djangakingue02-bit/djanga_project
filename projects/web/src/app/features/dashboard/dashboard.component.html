@@ -1,0 +1,18 @@
+<h2>Tableau de bord</h2>
+@if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+<div class="cards">
+  <div class="card">Projets <strong>{{ stats().projects }}</strong></div>
+  <div class="card">Tâches <strong>{{ stats().tasks }}</strong></div>
+  <div class="card">Terminées <strong>{{ stats().done }}</strong></div>
+  <div class="card">En cours <strong>{{ stats().inProgress }}</strong></div>
+</div>
+
+<h3>Derniers projets</h3>
+<ul>
+  @for (project of latest(); track project.id) {
+    <li [class.done]="project.done">{{ project.name }} : {{ project.done ? 'Terminé' : 'En cours' }}</li>
+  } @empty {
+    <li>Aucun projet.</li>
+  }
+</ul>
